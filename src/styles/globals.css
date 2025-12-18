@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Global CSS Styles
+ * 
+ * This file contains:
+ * 1. Tailwind CSS directives
+ * 2. Custom CSS variables for theming
+ * 3. Global styles and animations
+ * 4. Utility classes for common patterns
+ */
+
+@layer base {
+  /* Custom scrollbar styling for a polished look */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+
+  /* Selection styling */
+  ::selection {
+    background: rgba(217, 70, 239, 0.3);
+    color: #fae8ff;
+  }
+
+  /* Focus outline styling for accessibility */
+  :focus-visible {
+    outline: 2px solid #d946ef;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Glass morphism effect for cards */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-hover {
+    @apply hover:bg-white/10 hover:border-white/20 transition-all duration-300;
+  }
+
+  /* Gradient text effect */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-lazor-400 via-sol-400 to-lazor-400;
+    background-size: 200% auto;
+    animation: gradient 3s linear infinite;
+  }
+
+  /* Primary button style */
+  .btn-primary {
+    @apply relative px-6 py-3 rounded-xl font-semibold text-white
+           bg-gradient-to-r from-lazor-600 to-lazor-500
+           hover:from-lazor-500 hover:to-lazor-400
+           active:scale-[0.98] transition-all duration-200
+           shadow-lg shadow-lazor-500/25 hover:shadow-lazor-500/40
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  /* Secondary button style */
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-semibold text-white
+           bg-night-800 border border-night-600
+           hover:bg-night-700 hover:border-night-500
+           active:scale-[0.98] transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Ghost button style */
+  .btn-ghost {
+    @apply px-4 py-2 rounded-lg font-medium text-night-300
+           hover:text-white hover:bg-white/10
+           active:scale-[0.98] transition-all duration-200;
+  }
+
+  /* Input field styling */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl
+           bg-night-900 border border-night-700
+           text-white placeholder:text-night-500
+           focus:border-lazor-500 focus:ring-2 focus:ring-lazor-500/20
+           transition-all duration-200;
+  }
+
+  /* Card component */
+  .card {
+    @apply rounded-2xl bg-night-900/80 border border-night-800
+           backdrop-blur-sm shadow-xl;
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    @apply relative overflow-hidden;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+@layer utilities {
+  /* Staggered animation delays for list items */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+
+  /* Text balance for better typography */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Mesh gradient background */
+  .bg-mesh {
+    background-image: 
+      radial-gradient(at 40% 20%, rgba(217, 70, 239, 0.15) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(20, 184, 166, 0.15) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, rgba(217, 70, 239, 0.1) 0px, transparent 50%),
+      radial-gradient(at 80% 50%, rgba(20, 184, 166, 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(217, 70, 239, 0.1) 0px, transparent 50%),
+      radial-gradient(at 80% 100%, rgba(20, 184, 166, 0.1) 0px, transparent 50%);
+  }
+
+  /* Noise texture overlay */
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+  }
+
+  /* Glow effects */
+  .glow-lazor {
+    box-shadow: 0 0 40px rgba(217, 70, 239, 0.3);
+  }
+
+  .glow-sol {
+    box-shadow: 0 0 40px rgba(20, 184, 166, 0.3);
+  }
+}
+
+/* Custom font smoothing for macOS */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
